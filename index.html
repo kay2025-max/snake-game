@@ -1,270 +1,341 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Snake Game</title>
-  <link rel="icon" href="avatar.png" type="image/png">
-  <style>
-    body {
-      font-family: 'Segoe UI', sans-serif;
-      background: radial-gradient(circle at center, #0f2027, #203a43, #2c5364);
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin: 0;
-      padding: 0;
-    }
-    canvas {
-      margin-top: 20px;
-      border: 4px solid #4caf50;
-      box-shadow: 0 0 25px rgba(0, 255, 0, 0.6);
-      border-radius: 10px;
-    }
-    .menu, .auth {
-      margin-top: 20px;
-      background: rgba(255, 255, 255, 0.07);
-      padding: 20px 25px;
-      border-radius: 12px;
-      box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(6px);
-    }
-    .menu select, .menu button, .auth input, .auth button {
-      padding: 10px;
-      font-size: 16px;
-      margin: 5px;
-      border-radius: 6px;
-      border: none;
-      background: #4caf50;
-      color: #fff;
-      cursor: pointer;
-      transition: background 0.3s, transform 0.2s;
-    }
-    .menu select:hover, .menu button:hover, .auth button:hover {
-      background: #45a049;
-      transform: scale(1.05);
-    }
-    .auth input {
-      background: rgba(255, 255, 255, 0.1);
-      color: white;
-      border: 1px solid #ccc;
-    }
-    .controls {
-      margin-top: 20px;
-    }
-    .controls button {
-      width: 60px;
-      height: 60px;
-      margin: 5px;
-      font-size: 18px;
-      background: #4caf50;
-      border: none;
-      border-radius: 8px;
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    h1 {
-      text-shadow: 2px 2px 6px #000;
-      font-size: 2.5rem;
-      margin-top: 20px;
-    }
-    .score {
-      margin-top: 15px;
-      font-size: 20px;
-      font-weight: bold;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anbui STORE</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#071426;color:#fff;min-height:100vh}
+header{background:#0d2442;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #21466f}
+.logo{font-size:25px;font-weight:bold;color:#42a5ff}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+button{border:0;border-radius:9px;padding:11px 16px;background:#1686ed;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#0870ce}
+button.secondary{background:#29415d}
+main{max-width:1100px;margin:auto;padding:28px 18px}
+.hero{background:linear-gradient(120deg,#105bb0,#102d56);padding:35px 25px;border-radius:18px;margin-bottom:25px}
+.hero h1{font-size:32px;margin-bottom:12px}
+.hero p{color:#d3e8ff;line-height:1.6}
+.section{margin:28px 0}
+.section h2{margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#10243d;border:1px solid #24476c;border-radius:14px;padding:20px}
+.card h3{margin-bottom:10px;color:#69b9ff}
+.card p{color:#b8cbe0;line-height:1.5;margin-bottom:15px}
+.price{font-size:21px;color:#52b5ff;font-weight:bold;margin-bottom:15px}
+.panel{background:#10243d;padding:20px;border-radius:14px;margin:15px 0;border:1px solid #24476c}
+input{width:100%;padding:13px;margin:8px 0 14px;border-radius:8px;border:1px solid #385a7c;background:#071426;color:white}
+label{color:#c5d9ed}
+.hidden{display:none!important}
+.muted{color:#a9bfd7;font-size:14px;line-height:1.6}
+#message{margin:12px 0;color:#69c2ff}
+#qr{max-width:250px;width:100%;display:block;margin:15px auto;border-radius:10px}
+footer{text-align:center;padding:25px;color:#829bb5}
+</style>
 </head>
 <body>
-  <h1>🐍 Snake Game</h1>
 
-  <div class="auth">
-    <input type="text" id="username" placeholder="Tên đăng nhập">
-    <input type="password" id="password" placeholder="Mật khẩu">
-    <button onclick="register()">Tạo tài khoản</button>
-  </div>
+<header>
+  <div class="logo">🔵 ANBUI STORE</div>
+  <nav>
+    <button onclick="showSection('home')">Trang chủ</button>
+    <button onclick="showSection('products')">Dịch vụ</button>
+    <button onclick="showSection('deposit')">Nạp tiền</button>
+    <button onclick="showSection('account')">Tài khoản</button>
+  </nav>
+</header>
 
-  <div class="menu">
-    <label>Chọn map:
-      <select id="mapSelect">
-        <option value="classic">Cổ điển</option>
-        <option value="desert">Sa mạc</option>
-        <option value="forest">Rừng xanh</option>
-      </select>
-    </label>
-    <label>Tốc độ:
-      <select id="speedSelect">
-        <option value="200">Chậm</option>
-        <option value="120">Trung bình</option>
-        <option value="60">Nhanh</option>
-      </select>
-    </label>
-    <button onclick="startGame()">Bắt đầu</button>
-  </div>
-
-  <div class="score" id="scoreDisplay">Điểm: 0</div>
-
-  <canvas id="gameCanvas" width="400" height="400"></canvas>
-
-  <div class="controls">
-    <div>
-      <button onclick="setDirection('UP')">⬆️</button>
+<main>
+  <section id="home">
+    <div class="hero">
+      <h1>ANBUI STORE</h1>
+      <p>Chào mừng bạn đến với cửa hàng dịch vụ Roblox.</p>
+      <p>Nhanh chóng – Tiện lợi – Hỗ trợ tận tình.</p>
+      <br>
+      <button onclick="showSection('products')">Khám phá dịch vụ</button>
     </div>
-    <div>
-      <button onclick="setDirection('LEFT')">⬅️</button>
-      <button onclick="setDirection('DOWN')">⬇️</button>
-      <button onclick="setDirection('RIGHT')">➡️</button>
+
+    <div class="panel">
+      <h2>Thông tin cửa hàng</h2>
+      <p class="muted">Website hỗ trợ đăng ký tài khoản, đặt dịch vụ và nạp số dư bằng chuyển khoản ngân hàng.</p>
     </div>
-  </div>
+  </section>
 
-  <script>
-    let users = {};
+  <section id="products" class="hidden section">
+    <h2>🛒 Dịch vụ Roblox</h2>
+    <div id="productList" class="grid">Đang tải sản phẩm...</div>
+  </section>
 
-    function register() {
-      const username = document.getElementById("username").value.trim();
-      const password = document.getElementById("password").value.trim();
+  <section id="deposit" class="hidden section">
+    <h2>💳 Nạp tiền ngân hàng</h2>
+    <div class="panel">
+      <label>Số tiền muốn nạp (VNĐ)</label>
+      <input id="amount" type="number" min="10000" step="1000" placeholder="Ví dụ: 50000">
+      <button onclick="deposit()">Tạo yêu cầu nạp tiền</button>
+      <div id="depositResult"></div>
+      <p class="muted">Sau khi chuyển khoản, shop sẽ kiểm tra và duyệt giao dịch thủ công. Không chuyển tiền nếu thông tin người nhận chưa được xác minh.</p>
+    </div>
+  </section>
 
-      if (!username || !password) {
-        alert("Vui lòng nhập tên đăng nhập và mật khẩu.");
-        return;
-      }
+  <section id="account" class="hidden section">
+    <h2>👤 Tài khoản</h2>
 
-      if (users[username]) {
-        alert("Tài khoản đã tồn tại.");
-        return;
-      }
+    <div id="loggedOut" class="grid">
+      <div class="panel">
+        <h3>Đăng nhập</h3>
+        <label>Email</label>
+        <input id="loginEmail" type="email" placeholder="Email">
+        <label>Mật khẩu</label>
+        <input id="loginPassword" type="password" placeholder="Mật khẩu">
+        <button onclick="login()">Đăng nhập</button>
+      </div>
 
-      users[username] = password;
-      alert("Tạo tài khoản thành công! Bạn có thể bắt đầu chơi.");
+      <div class="panel">
+        <h3>Đăng ký</h3>
+        <label>Họ tên</label>
+        <input id="registerName" placeholder="Tên của bạn">
+        <label>Email</label>
+        <input id="registerEmail" type="email" placeholder="Email">
+        <label>Mật khẩu (ít nhất 8 ký tự)</label>
+        <input id="registerPassword" type="password" placeholder="Mật khẩu">
+        <button onclick="register()">Tạo tài khoản</button>
+      </div>
+    </div>
+
+    <div id="loggedIn" class="panel hidden">
+      <h3>Xin chào, <span id="userName"></span></h3>
+      <p>Số dư: <b id="balance">0đ</b></p>
+      <p id="userEmail" class="muted"></p>
+      <br>
+      <button onclick="loadHistory()">Xem lịch sử</button>
+      <button class="secondary" onclick="logout()">Đăng xuất</button>
+      <div id="history"></div>
+    </div>
+  </section>
+
+  <p id="message"></p>
+</main>
+
+<footer>© 2026 Anbui STORE | Roblox Services</footer>
+
+<script>
+let currentUser = null;
+let products = [];
+
+function money(value){
+  return Number(value).toLocaleString("vi-VN") + "đ";
+}
+
+function showMessage(text){
+  document.getElementById("message").textContent = text;
+}
+
+function showSection(name){
+  ["home","products","deposit","account"].forEach(id=>{
+    document.getElementById(id).classList.toggle("hidden",id!==name);
+  });
+  showMessage("");
+  if(name==="products") loadProducts();
+  if(name==="account") updateAccount();
+}
+
+async function api(url,options={}){
+  const response=await fetch(url,{
+    credentials:"same-origin",
+    headers:{"Content-Type":"application/json",...(options.headers||{})},
+    ...options
+  });
+
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok) throw new Error(data.error||"Có lỗi xảy ra.");
+  return data;
+}
+
+async function loadProducts(){
+  const list=document.getElementById("productList");
+  list.textContent="Đang tải...";
+
+  try{
+    const data=await api("/api/products");
+    products=data.products||[];
+
+    if(!products.length){
+      list.textContent="Chưa có dịch vụ.";
+      return;
     }
 
-    const canvas = document.getElementById("gameCanvas");
-    const ctx = canvas.getContext("2d");
-    const scoreDisplay = document.getElementById("scoreDisplay");
-    let speed = 200;
-    let direction = "RIGHT";
-    let snake = [{x: 10, y: 10}];
-    let apple = {x: 15, y: 15};
-    let gridSize = 20;
-    let interval;
-    let score = 0;
+    list.innerHTML=products.map(p=>`
+      <div class="card">
+        <h3>${escapeHTML(p.name)}</h3>
+        <p>${escapeHTML(p.description)}</p>
+        <div class="price">${money(p.price)}</div>
+        <button onclick="buy(${Number(p.id)})">Đặt dịch vụ</button>
+      </div>
+    `).join("");
+  }catch(e){
+    list.textContent=e.message;
+  }
+}
 
-    document.addEventListener("keydown", e => {
-      if (e.key === "ArrowUp" && direction !== "DOWN") direction = "UP";
-      else if (e.key === "ArrowDown" && direction !== "UP") direction = "DOWN";
-      else if (e.key === "ArrowLeft" && direction !== "RIGHT") direction = "LEFT";
-      else if (e.key === "ArrowRight" && direction !== "LEFT") direction = "RIGHT";
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+async function register(){
+  const name=document.getElementById("registerName").value.trim();
+  const email=document.getElementById("registerEmail").value.trim();
+  const password=document.getElementById("registerPassword").value;
+
+  try{
+    const data=await api("/api/auth/register",{
+      method:"POST",
+      body:JSON.stringify({name,email,password})
+    });
+    currentUser=data.user;
+    updateAccount();
+    showMessage("Đăng ký thành công!");
+  }catch(e){
+    showMessage(e.message);
+  }
+}
+
+async function login(){
+  const email=document.getElementById("loginEmail").value.trim();
+  const password=document.getElementById("loginPassword").value;
+
+  try{
+    const data=await api("/api/auth/login",{
+      method:"POST",
+      body:JSON.stringify({email,password})
+    });
+    currentUser=data.user;
+    updateAccount();
+    showMessage("Đăng nhập thành công!");
+  }catch(e){
+    showMessage(e.message);
+  }
+}
+
+async function logout(){
+  try{
+    await api("/api/auth/logout",{method:"POST"});
+    currentUser=null;
+    updateAccount();
+    showMessage("Đã đăng xuất.");
+  }catch(e){
+    showMessage(e.message);
+  }
+}
+
+function updateAccount(){
+  const loggedIn=!!currentUser;
+  document.getElementById("loggedOut").classList.toggle("hidden",loggedIn);
+  document.getElementById("loggedIn").classList.toggle("hidden",!loggedIn);
+
+  if(loggedIn){
+    document.getElementById("userName").textContent=currentUser.name;
+    document.getElementById("userEmail").textContent=currentUser.email;
+    document.getElementById("balance").textContent=money(currentUser.balance);
+  }
+}
+
+async function refreshUser(){
+  try{
+    const data=await api("/api/me");
+    currentUser=data.user;
+    updateAccount();
+  }catch(e){
+    currentUser=null;
+    updateAccount();
+  }
+}
+
+async function deposit(){
+  const amount=Number(document.getElementById("amount").value);
+  const result=document.getElementById("depositResult");
+  result.innerHTML="";
+
+  try{
+    const data=await api("/api/deposits",{
+      method:"POST",
+      body:JSON.stringify({amount})
     });
 
-    function setDirection(dir) {
-      if (dir === "UP" && direction !== "DOWN") direction = "UP";
-      else if (dir === "DOWN" && direction !== "UP") direction = "DOWN";
-      else if (dir === "LEFT" && direction !== "RIGHT") direction = "LEFT";
-      else if (dir === "RIGHT" && direction !== "LEFT") direction = "RIGHT";
-    }
+    const d=data.deposit;
+    const bank=data.bank;
 
-    function draw() {
-      const patternCanvas = document.createElement('canvas');
-      const pctx = patternCanvas.getContext('2d');
-      patternCanvas.width = patternCanvas.height = 40;
-      pctx.fillStyle = "#1e1e1e";
-      pctx.fillRect(0, 0, 40, 40);
-      pctx.fillStyle = "#292929";
-      pctx.fillRect(0, 0, 20, 20);
-      pctx.fillRect(20, 20, 20, 20);
-      const pattern = ctx.createPattern(patternCanvas, 'repeat');
-      ctx.fillStyle = pattern;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    result.innerHTML=`
+      <div class="panel">
+        <h3>Thông tin chuyển khoản</h3>
+        <p>Ngân hàng: ${escapeHTML(bank.id)}</p>
+        <p>Số tài khoản: ${escapeHTML(bank.account)}</p>
+        <p>Chủ tài khoản: ${escapeHTML(bank.accountName)}</p>
+        <p>Số tiền: <b>${money(d.amount)}</b></p>
+        <p>Nội dung chuyển khoản: <b>${escapeHTML(d.transferCode)}</b></p>
+        <img id="qr" src="${escapeHTML(data.qr)}" alt="Mã QR chuyển khoản">
+        <p class="muted">Giao dịch đang chờ shop xác nhận.</p>
+      </div>
+    `;
+  }catch(e){
+    result.textContent=e.message;
+  }
+}
 
-      ctx.fillStyle = "#e74c3c";
-      ctx.beginPath();
-      ctx.arc(apple.x * gridSize + gridSize / 2, apple.y * gridSize + gridSize / 2, gridSize / 2.5, 0, Math.PI * 2);
-      ctx.fill();
+async function buy(productId){
+  if(!currentUser){
+    showSection("account");
+    showMessage("Bạn cần đăng nhập trước.");
+    return;
+  }
 
-      ctx.fillStyle = "#7CFC00";
-      snake.forEach(part => {
-        ctx.beginPath();
-        ctx.roundRect(part.x * gridSize, part.y * gridSize, gridSize, gridSize, 5);
-        ctx.fill();
-      });
-    }
+  if(!confirm("Bạn muốn đặt dịch vụ này?")) return;
 
-    CanvasRenderingContext2D.prototype.roundRect = function(x, y, width, height, radius) {
-      this.beginPath();
-      this.moveTo(x + radius, y);
-      this.lineTo(x + width - radius, y);
-      this.quadraticCurveTo(x + width, y, x + width, y + radius);
-      this.lineTo(x + width, y + height - radius);
-      this.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
-      this.lineTo(x + radius, y + height);
-      this.quadraticCurveTo(x, y + height, x, y + height - radius);
-      this.lineTo(x, y + radius);
-      this.quadraticCurveTo(x, y, x + radius, y);
-      this.closePath();
-    }
+  try{
+    const data=await api("/api/orders",{
+      method:"POST",
+      body:JSON.stringify({productId})
+    });
 
-    function update() {
-      const head = { ...snake[0] };
-      if (direction === "UP") head.y--;
-      else if (direction === "DOWN") head.y++;
-      else if (direction === "LEFT") head.x--;
-      else if (direction === "RIGHT") head.x++;
+    showMessage(data.message);
+    await refreshUser();
+  }catch(e){
+    showMessage(e.message);
+  }
+}
 
-      snake.unshift(head);
+async function loadHistory(){
+  const box=document.getElementById("history");
 
-      if (head.x === apple.x && head.y === apple.y) {
-        apple = {
-          x: Math.floor(Math.random() * (canvas.width / gridSize)),
-          y: Math.floor(Math.random() * (canvas.height / gridSize))
-        };
-        score += 10;
-        scoreDisplay.textContent = `Điểm: ${score}`;
-      } else {
-        snake.pop();
-      }
+  try{
+    const data=await api("/api/history");
 
-      if (
-        head.x < 0 || head.y < 0 ||
-        head.x >= canvas.width / gridSize ||
-        head.y >= canvas.height / gridSize ||
-        snake.slice(1).some(p => p.x === head.x && p.y === head.y)
-      ) {
-        clearInterval(interval);
-        alert(`Game Over!\nTổng điểm: ${score}`);
-      }
-    }
+    box.innerHTML=`
+      <div class="panel">
+        <h3>Lịch sử nạp tiền</h3>
+        ${data.deposits.map(d=>`
+          <p>${money(d.amount)} - ${escapeHTML(d.status)} - ${escapeHTML(d.transfer_code)}</p>
+        `).join("")||"<p>Chưa có giao dịch.</p>"}
+      </div>
 
-    function gameLoop() {
-      update();
-      draw();
-    }
+      <div class="panel">
+        <h3>Lịch sử đơn hàng</h3>
+        ${data.orders.map(o=>`
+          <p>${escapeHTML(o.product_name)} - ${money(o.amount)} - ${escapeHTML(o.status)}</p>
+        `).join("")||"<p>Chưa có đơn hàng.</p>"}
+      </div>
+    `;
+  }catch(e){
+    box.textContent=e.message;
+  }
+}
 
-    function startGame() {
-      clearInterval(interval);
-      speed = parseInt(document.getElementById("speedSelect").value);
-      const map = document.getElementById("mapSelect").value;
-      applyMapTheme(map);
-      direction = "RIGHT";
-      snake = [{x: 10, y: 10}];
-      apple = {x: 15, y: 15};
-      score = 0;
-      scoreDisplay.textContent = "Điểm: 0";
-      interval = setInterval(gameLoop, speed);
-    }
-
-    function applyMapTheme(map) {
-      if (map === "classic") {
-        canvas.style.borderColor = "#4caf50";
-      } else if (map === "desert") {
-        canvas.style.borderColor = "#d2b48c";
-      } else if (map === "forest") {
-        canvas.style.borderColor = "#228B22";
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9732053587082441"
-     crossorigin="anonymous"></script>
-      }
-    }
-  </script>
+refreshUser();
+</script>
 </body>
-</html>
+  </html>
+        
