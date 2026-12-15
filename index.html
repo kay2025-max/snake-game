@@ -4,338 +4,516 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anbui STORE</title>
+<meta name="theme-color" content="#080d19">
+<title>ANBUI STORE - Game Account Shop</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#071426;color:#fff;min-height:100vh}
-header{background:#0d2442;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #21466f}
-.logo{font-size:25px;font-weight:bold;color:#42a5ff}
-nav{display:flex;gap:10px;flex-wrap:wrap}
-button{border:0;border-radius:9px;padding:11px 16px;background:#1686ed;color:white;font-weight:bold;cursor:pointer}
-button:hover{background:#0870ce}
-button.secondary{background:#29415d}
-main{max-width:1100px;margin:auto;padding:28px 18px}
-.hero{background:linear-gradient(120deg,#105bb0,#102d56);padding:35px 25px;border-radius:18px;margin-bottom:25px}
-.hero h1{font-size:32px;margin-bottom:12px}
-.hero p{color:#d3e8ff;line-height:1.6}
-.section{margin:28px 0}
-.section h2{margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:#10243d;border:1px solid #24476c;border-radius:14px;padding:20px}
-.card h3{margin-bottom:10px;color:#69b9ff}
-.card p{color:#b8cbe0;line-height:1.5;margin-bottom:15px}
-.price{font-size:21px;color:#52b5ff;font-weight:bold;margin-bottom:15px}
-.panel{background:#10243d;padding:20px;border-radius:14px;margin:15px 0;border:1px solid #24476c}
-input{width:100%;padding:13px;margin:8px 0 14px;border-radius:8px;border:1px solid #385a7c;background:#071426;color:white}
-label{color:#c5d9ed}
-.hidden{display:none!important}
-.muted{color:#a9bfd7;font-size:14px;line-height:1.6}
-#message{margin:12px 0;color:#69c2ff}
-#qr{max-width:250px;width:100%;display:block;margin:15px auto;border-radius:10px}
-footer{text-align:center;padding:25px;color:#829bb5}
+:root{
+ --bg:#080d19;
+ --card:#111d32;
+ --blue:#1685ff;
+ --cyan:#55d6ff;
+ --text:#f4f8ff;
+ --muted:#91a2bc;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+header{
+ position:sticky;top:0;z-index:20;
+ background:#080d19ed;
+ border-bottom:1px solid #ffffff18;
+ padding:14px 5%;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:12px;
+ backdrop-filter:blur(12px);
+}
+.logo{font-size:23px;font-weight:900;white-space:nowrap}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:22px}
+nav a{color:#bdcbe0;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.actions{display:flex;gap:7px}
+.btn{
+ border:0;border-radius:10px;padding:11px 14px;
+ background:linear-gradient(100deg,#1475ed,#16a6e8);
+ color:white;font-weight:bold;
+}
+.btn.secondary{background:#17243a;border:1px solid #ffffff20}
+.hero{
+ padding:70px 7%;
+ background:radial-gradient(circle at 80% 30%,#164b8c,transparent 40%);
+ display:flex;justify-content:space-between;
+ align-items:center;gap:25px;
+}
+.hero-content{max-width:650px}
+.tagline{
+ display:inline-block;background:#12345a;
+ color:var(--cyan);padding:8px 13px;
+ border-radius:30px;font-size:12px;font-weight:bold;
+}
+.hero h1{
+ font-size:clamp(38px,6vw,66px);
+ line-height:1.08;margin:20px 0;
+}
+.hero h1 span{color:var(--cyan)}
+.hero p{color:var(--muted);line-height:1.8}
+.hero-icon{font-size:120px;filter:drop-shadow(0 0 35px #1685ff)}
+.stats{display:flex;gap:25px;margin-top:28px}
+.stats b{display:block;font-size:20px}
+.stats small{color:var(--muted)}
+section{padding:40px 5%}
+h2{font-size:28px;margin-top:0}
+.sub{color:var(--muted);font-size:14px}
+.categories{
+ display:grid;grid-template-columns:repeat(5,1fr);
+ gap:12px;margin-top:22px;
+}
+.cat{
+ background:var(--card);border:1px solid #ffffff18;
+ color:white;border-radius:14px;padding:18px 8px;
+ font-weight:bold;transition:.2s;
+}
+.cat span{display:block;font-size:30px;margin-bottom:9px}
+.cat.active,.cat:hover{
+ border-color:var(--blue);
+ transform:translateY(-3px);
+}
+.shop{
+ background:linear-gradient(180deg,transparent,#0d1728,transparent);
+}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+input,select{
+ background:var(--card);color:white;
+ border:1px solid #ffffff25;border-radius:10px;
+ padding:13px;outline:none;
+}
+input{flex:1;min-width:190px}
+select{min-width:150px}
+.products{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:16px;
+}
+.product{
+ background:var(--card);border:1px solid #ffffff18;
+ border-radius:15px;overflow:hidden;transition:.2s;
+}
+.product:hover{
+ transform:translateY(-4px);
+ border-color:#1685ff;
+}
+.thumb{
+ height:155px;display:grid;place-items:center;
+ background:radial-gradient(circle,#1d65a8,#13233d);
+ font-size:60px;position:relative;
+}
+.heart{
+ position:absolute;right:10px;top:10px;
+ background:#071426;color:white;border:0;
+ border-radius:9px;padding:8px;font-size:19px;
+}
+.heart.on{color:#ff6b91}
+.product-body{padding:14px}
+.game{
+ color:var(--cyan);font-size:11px;
+ font-weight:bold;text-transform:uppercase;
+}
+.product h3{font-size:15px;min-height:38px}
+.meta{
+ color:var(--muted);font-size:11px;
+ padding-bottom:12px;border-bottom:1px solid #ffffff18;
+}
+.price-row{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:7px;margin-top:12px;
+}
+.price{color:#6bd2ff;font-size:17px;font-weight:bold}
+.buy{
+ background:var(--blue);color:white;border:0;
+ padding:9px 12px;border-radius:8px;font-weight:bold;
+}
+.empty{
+ grid-column:1/-1;text-align:center;
+ padding:35px;color:var(--muted);
+ border:1px dashed #ffffff30;border-radius:14px;
+}
+.how{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:15px;margin-top:22px;
+}
+.how div{
+ background:var(--card);border:1px solid #ffffff18;
+ border-radius:14px;padding:20px;
+}
+.how p{color:var(--muted);font-size:13px;line-height:1.7}
+footer{
+ padding:35px 5%;border-top:1px solid #ffffff20;
+ color:var(--muted);line-height:1.8;
+}
+#panel{
+ display:none;position:fixed;z-index:40;
+ right:12px;bottom:20px;
+ width:min(390px,92vw);max-height:75vh;
+ overflow:auto;background:#111d32;
+ border:1px solid var(--blue);
+ border-radius:16px;padding:18px;
+ box-shadow:0 15px 60px #0009;
+}
+#panel.show{display:block}
+.panel-head{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:15px;
+}
+.item{
+ padding:13px 0;border-bottom:1px solid #ffffff20;
+ display:flex;justify-content:space-between;gap:10px;
+}
+.item small{display:block;color:var(--muted);margin-top:5px}
+.remove{border:0;background:none;color:#ff7898}
+#modal{
+ display:none;position:fixed;inset:0;z-index:50;
+ background:#000b;align-items:center;justify-content:center;
+ padding:15px;
+}
+#modal.show{display:flex}
+.modal-content{
+ width:min(430px,100%);background:#111d32;
+ border:1px solid #1685ff;border-radius:17px;
+ padding:22px;
+}
+.modal-content p{color:var(--muted);line-height:1.7}
+@media(max-width:900px){
+ .products{grid-template-columns:repeat(2,1fr)}
+ .categories{grid-template-columns:repeat(3,1fr)}
+ .hero-icon{font-size:85px}
+}
+@media(max-width:600px){
+ header{padding:12px 4%}
+ nav{display:none}
+ .logo{font-size:18px}
+ .actions .login{display:none}
+ .hero{padding:45px 6%;display:block}
+ .hero h1{font-size:43px}
+ .hero-icon{text-align:center;margin-top:25px}
+ .stats{gap:15px}
+ .stats b{font-size:17px}
+ .categories{grid-template-columns:repeat(2,1fr)}
+ .products{gap:10px}
+ .thumb{height:120px;font-size:48px}
+ .product-body{padding:10px}
+ .product h3{font-size:13px}
+ .price{font-size:14px}
+ .buy{padding:8px;font-size:11px}
+ .how{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">🔵 ANBUI STORE</div>
-  <nav>
-    <button onclick="showSection('home')">Trang chủ</button>
-    <button onclick="showSection('products')">Dịch vụ</button>
-    <button onclick="showSection('deposit')">Nạp tiền</button>
-    <button onclick="showSection('account')">Tài khoản</button>
-  </nav>
+ <a href="#" class="logo">⚡ ANBUI <span>STORE</span></a>
+
+ <nav>
+  <a href="#home">Trang chủ</a>
+  <a href="#categories">Danh mục</a>
+  <a href="#shop">Shop ACC</a>
+  <a href="#guide">Hướng dẫn</a>
+ </nav>
+
+ <div class="actions">
+  <button class="btn secondary" onclick="openPanel('fav')">
+   ❤️ <span id="favCount">0</span>
+  </button>
+  <button class="btn secondary" onclick="openPanel('cart')">
+   🛒 <span id="cartCount">0</span>
+  </button>
+  <button class="btn login" onclick="info('Đăng nhập','Cần kết nối backend để sử dụng đăng nhập thật.')">
+   Đăng nhập
+  </button>
+ </div>
 </header>
 
 <main>
-  <section id="home">
-    <div class="hero">
-      <h1>ANBUI STORE</h1>
-      <p>Chào mừng bạn đến với cửa hàng dịch vụ Roblox.</p>
-      <p>Nhanh chóng – Tiện lợi – Hỗ trợ tận tình.</p>
-      <br>
-      <button onclick="showSection('products')">Khám phá dịch vụ</button>
-    </div>
 
-    <div class="panel">
-      <h2>Thông tin cửa hàng</h2>
-      <p class="muted">Website hỗ trợ đăng ký tài khoản, đặt dịch vụ và nạp số dư bằng chuyển khoản ngân hàng.</p>
-    </div>
-  </section>
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="tagline">✦ GAME ACCOUNT STORE</div>
+  <h1>TÀI KHOẢN XỊN.<br><span>CHIẾN GAME ĐỈNH.</span></h1>
+  <p>
+   Chào mừng đến với ANBUI STORE.
+   Khám phá kho tài khoản game đa dạng,
+   tìm kiếm sản phẩm yêu thích và trải nghiệm
+   giao diện mua sắm hiện đại.
+  </p>
+  <a href="#shop"><button class="btn">Khám phá ngay →</button></a>
 
-  <section id="products" class="hidden section">
-    <h2>🛒 Dịch vụ Roblox</h2>
-    <div id="productList" class="grid">Đang tải sản phẩm...</div>
-  </section>
+  <div class="stats">
+   <div><b>5+</b><small>Danh mục game</small></div>
+   <div><b>24/7</b><small>Truy cập</small></div>
+   <div><b>100%</b><small>Giao diện responsive</small></div>
+  </div>
+ </div>
+ <div class="hero-icon">🎮</div>
+</section>
 
-  <section id="deposit" class="hidden section">
-    <h2>💳 Nạp tiền ngân hàng</h2>
-    <div class="panel">
-      <label>Số tiền muốn nạp (VNĐ)</label>
-      <input id="amount" type="number" min="10000" step="1000" placeholder="Ví dụ: 50000">
-      <button onclick="deposit()">Tạo yêu cầu nạp tiền</button>
-      <div id="depositResult"></div>
-      <p class="muted">Sau khi chuyển khoản, shop sẽ kiểm tra và duyệt giao dịch thủ công. Không chuyển tiền nếu thông tin người nhận chưa được xác minh.</p>
-    </div>
-  </section>
+<section id="categories">
+ <h2>🎯 Danh mục game</h2>
+ <p class="sub">Chọn tựa game bạn yêu thích.</p>
 
-  <section id="account" class="hidden section">
-    <h2>👤 Tài khoản</h2>
+ <div class="categories">
+  <button class="cat active" data-cat="Tất cả">
+   <span>🎮</span>Tất cả
+  </button>
+  <button class="cat" data-cat="Roblox">
+   <span>🧱</span>Roblox
+  </button>
+  <button class="cat" data-cat="Free Fire">
+   <span>🔥</span>Free Fire
+  </button>
+  <button class="cat" data-cat="Liên Quân">
+   <span>⚔️</span>Liên Quân
+  </button>
+  <button class="cat" data-cat="PUBG Mobile">
+   <span>🎯</span>PUBG Mobile
+  </button>
+ </div>
+</section>
 
-    <div id="loggedOut" class="grid">
-      <div class="panel">
-        <h3>Đăng nhập</h3>
-        <label>Email</label>
-        <input id="loginEmail" type="email" placeholder="Email">
-        <label>Mật khẩu</label>
-        <input id="loginPassword" type="password" placeholder="Mật khẩu">
-        <button onclick="login()">Đăng nhập</button>
-      </div>
+<section class="shop" id="shop">
+ <h2>🔥 Tài khoản nổi bật</h2>
+ <p class="sub">Tìm kiếm tài khoản phù hợp với bạn.</p>
 
-      <div class="panel">
-        <h3>Đăng ký</h3>
-        <label>Họ tên</label>
-        <input id="registerName" placeholder="Tên của bạn">
-        <label>Email</label>
-        <input id="registerEmail" type="email" placeholder="Email">
-        <label>Mật khẩu (ít nhất 8 ký tự)</label>
-        <input id="registerPassword" type="password" placeholder="Mật khẩu">
-        <button onclick="register()">Tạo tài khoản</button>
-      </div>
-    </div>
+ <div class="toolbar">
+  <input id="search" placeholder="⌕ Tìm tên hoặc mã ACC...">
+  <select id="sort">
+   <option value="default">Sắp xếp mặc định</option>
+   <option value="low">Giá thấp đến cao</option>
+   <option value="high">Giá cao đến thấp</option>
+  </select>
+  <select id="price">
+   <option value="all">Mọi mức giá</option>
+   <option value="low">Dưới 100K</option>
+   <option value="mid">100K - 300K</option>
+   <option value="high">Trên 300K</option>
+  </select>
+ </div>
 
-    <div id="loggedIn" class="panel hidden">
-      <h3>Xin chào, <span id="userName"></span></h3>
-      <p>Số dư: <b id="balance">0đ</b></p>
-      <p id="userEmail" class="muted"></p>
-      <br>
-      <button onclick="loadHistory()">Xem lịch sử</button>
-      <button class="secondary" onclick="logout()">Đăng xuất</button>
-      <div id="history"></div>
-    </div>
-  </section>
+ <div class="products" id="products"></div>
+</section>
 
-  <p id="message"></p>
+<section id="guide">
+ <h2>✨ Mua sắm dễ dàng</h2>
+ <div class="how">
+  <div>
+   <h3>01. Chọn tài khoản</h3>
+   <p>Tìm kiếm và chọn tài khoản game bạn quan tâm.</p>
+  </div>
+  <div>
+   <h3>02. Kiểm tra thông tin</h3>
+   <p>Xem kỹ giá và mô tả sản phẩm trước khi mua.</p>
+  </div>
+  <div>
+   <h3>03. Hoàn tất giao dịch</h3>
+   <p>Sử dụng kênh thanh toán chính thức khi hệ thống đã được tích hợp.</p>
+  </div>
+ </div>
+</section>
+
 </main>
 
-<footer>© 2026 Anbui STORE | Team Anbui</footer>
+<footer>
+ <h2>⚡ ANBUI STORE</h2>
+ <p>Game Account Store - Mua sắm game account.</p>
+ <p>© 2026 ANBUI STORE. All rights reserved.</p>
+ <small>
+  Đây là bản giao diện demo. Sản phẩm và giá là dữ liệu mẫu.
+  Chưa tích hợp thanh toán hoặc giao dịch thật.
+ </small>
+</footer>
+
+<div id="panel">
+ <div class="panel-head">
+  <h3 id="panelTitle">Danh sách</h3>
+  <button class="btn" onclick="closePanel()">✕</button>
+ </div>
+ <div id="panelContent"></div>
+</div>
+
+<div id="modal">
+ <div class="modal-content">
+  <h3 id="modalTitle">Thông tin sản phẩm</h3>
+  <div id="modalBody"></div>
+  <button class="btn" onclick="closeModal()">Đóng</button>
+  <button class="btn" id="addCart">Thêm vào giỏ</button>
+ </div>
+</div>
 
 <script>
-let currentUser = null;
-let products = [];
+const products=[
+ {id:"AB001",game:"Roblox",name:"Roblox Starter",price:59000,icon:"🧱",desc:"Tài khoản Roblox mẫu."},
+ {id:"AB002",game:"Roblox",name:"Roblox Premium",price:159000,icon:"🎮",desc:"Tài khoản Roblox mẫu Premium."},
+ {id:"AB003",game:"Free Fire",name:"Free Fire cơ bản",price:99000,icon:"🔥",desc:"Tài khoản Free Fire mẫu."},
+ {id:"AB004",game:"Free Fire",name:"Free Fire nâng cao",price:299000,icon:"🎯",desc:"Tài khoản Free Fire mẫu."},
+ {id:"AB005",game:"Liên Quân",name:"Liên Quân cơ bản",price:129000,icon:"⚔️",desc:"Tài khoản Liên Quân mẫu."},
+ {id:"AB006",game:"Liên Quân",name:"Liên Quân Premium",price:399000,icon:"🛡️",desc:"Tài khoản Liên Quân mẫu Premium."},
+ {id:"AB007",game:"PUBG Mobile",name:"PUBG Mobile cơ bản",price:199000,icon:"🎯",desc:"Tài khoản PUBG Mobile mẫu."},
+ {id:"AB008",game:"PUBG Mobile",name:"PUBG Mobile Premium",price:499000,icon:"🎮",desc:"Tài khoản PUBG Mobile mẫu Premium."}
+];
 
-function money(value){
-  return Number(value).toLocaleString("vi-VN") + "đ";
+let category="Tất cả";
+let favorites=JSON.parse(localStorage.getItem("ab_fav")||"[]");
+let cart=[];
+let selected=null;
+
+const money=n=>n.toLocaleString("vi-VN")+"đ";
+const $=id=>document.getElementById(id);
+
+function render(){
+ let q=$("search").value.toLowerCase();
+ let list=products.filter(p=>
+  (category==="Tất cả"||p.game===category)&&
+  (p.name.toLowerCase().includes(q)||p.id.toLowerCase().includes(q))
+ );
+
+ let price=$("price").value;
+ if(price==="low")list=list.filter(p=>p.price<100000);
+ if(price==="mid")list=list.filter(p=>p.price>=100000&&p.price<=300000);
+ if(price==="high")list=list.filter(p=>p.price>300000);
+
+ let sort=$("sort").value;
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(sort==="high")list.sort((a,b)=>b.price-a.price);
+
+ $("products").innerHTML=list.length?list.map(p=>`
+ <div class="product">
+  <div class="thumb">
+   ${p.icon}
+   <button class="heart ${favorites.includes(p.id)?"on":""}"
+    onclick="toggleFav('${p.id}')">
+    ${favorites.includes(p.id)?"♥":"♡"}
+   </button>
+  </div>
+  <div class="product-body">
+   <div class="game">${p.game} · ${p.id}</div>
+   <h3>${p.name}</h3>
+   <div class="meta">✓ Thông tin sản phẩm mẫu</div>
+   <div class="price-row">
+    <div class="price">${money(p.price)}</div>
+    <button class="buy" onclick="showProduct('${p.id}')">Chi tiết</button>
+   </div>
+  </div>
+ </div>
+ `).join(""):`<div class="empty">Không tìm thấy sản phẩm.</div>`;
+
+ $("favCount").textContent=favorites.length;
+ $("cartCount").textContent=cart.length;
 }
 
-function showMessage(text){
-  document.getElementById("message").textContent = text;
+function toggleFav(id){
+ favorites=favorites.includes(id)?
+ favorites.filter(x=>x!==id):[...favorites,id];
+
+ localStorage.setItem("ab_fav",JSON.stringify(favorites));
+ render();
 }
 
-function showSection(name){
-  ["home","products","deposit","account"].forEach(id=>{
-    document.getElementById(id).classList.toggle("hidden",id!==name);
-  });
-  showMessage("");
-  if(name==="products") loadProducts();
-  if(name==="account") updateAccount();
+function openPanel(type){
+ $("panelTitle").textContent=type==="fav"?"❤️ Yêu thích":"🛒 Giỏ hàng";
+
+ let list=type==="fav"?
+ products.filter(p=>favorites.includes(p.id)):
+ cart.map(id=>products.find(p=>p.id===id)).filter(Boolean);
+
+ $("panelContent").innerHTML=list.length?
+ list.map(p=>`
+ <div class="item">
+  <div><b>${p.name}</b><small>${money(p.price)}</small></div>
+  <button class="remove" onclick="removeItem('${p.id}','${type}')">Xóa</button>
+ </div>
+ `).join(""):`<p class="sub">Danh sách đang trống.</p>`;
+
+ if(type==="cart"&&list.length){
+  let total=list.reduce((s,p)=>s+p.price,0);
+  $("panelContent").innerHTML+=
+  `<h3>Tổng: ${money(total)}</h3>
+   <p class="sub">Giỏ hàng demo, chưa thanh toán thật.</p>`;
+ }
+
+ $("panel").classList.add("show");
 }
 
-async function api(url,options={}){
-  const response=await fetch(url,{
-    credentials:"same-origin",
-    headers:{"Content-Type":"application/json",...(options.headers||{})},
-    ...options
-  });
-
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok) throw new Error(data.error||"Có lỗi xảy ra.");
-  return data;
+function removeItem(id,type){
+ if(type==="fav"){
+  favorites=favorites.filter(x=>x!==id);
+  localStorage.setItem("ab_fav",JSON.stringify(favorites));
+ }else{
+  cart=cart.filter(x=>x!==id);
+ }
+ render();
+ openPanel(type);
 }
 
-async function loadProducts(){
-  const list=document.getElementById("productList");
-  list.textContent="Đang tải...";
-
-  try{
-    const data=await api("/api/products");
-    products=data.products||[];
-
-    if(!products.length){
-      list.textContent="Chưa có dịch vụ.";
-      return;
-    }
-
-    list.innerHTML=products.map(p=>`
-      <div class="card">
-        <h3>${escapeHTML(p.name)}</h3>
-        <p>${escapeHTML(p.description)}</p>
-        <div class="price">${money(p.price)}</div>
-        <button onclick="buy(${Number(p.id)})">Đặt dịch vụ</button>
-      </div>
-    `).join("");
-  }catch(e){
-    list.textContent=e.message;
-  }
+function closePanel(){
+ $("panel").classList.remove("show");
 }
 
-function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",
-    '"':"&quot;","'":"&#39;"
-  }[c]));
+function showProduct(id){
+ selected=products.find(p=>p.id===id);
+ if(!selected)return;
+
+ $("modalTitle").textContent=selected.name;
+ $("modalBody").innerHTML=`
+ <p>${selected.game} · ${selected.id}</p>
+ <p>${selected.desc}</p>
+ <h2 style="color:#55d6ff">${money(selected.price)}</h2>
+ <p class="sub">Sản phẩm demo. Vui lòng thay dữ liệu thật trước khi vận hành.</p>
+ `;
+
+ $("modal").classList.add("show");
 }
 
-async function register(){
-  const name=document.getElementById("registerName").value.trim();
-  const email=document.getElementById("registerEmail").value.trim();
-  const password=document.getElementById("registerPassword").value;
-
-  try{
-    const data=await api("/api/auth/register",{
-      method:"POST",
-      body:JSON.stringify({name,email,password})
-    });
-    currentUser=data.user;
-    updateAccount();
-    showMessage("Đăng ký thành công!");
-  }catch(e){
-    showMessage(e.message);
-  }
+function closeModal(){
+ $("modal").classList.remove("show");
 }
 
-async function login(){
-  const email=document.getElementById("loginEmail").value.trim();
-  const password=document.getElementById("loginPassword").value;
+$("addCart").onclick=()=>{
+ if(selected){
+  cart.push(selected.id);
+  render();
+  closeModal();
+  openPanel("cart");
+ }
+};
 
-  try{
-    const data=await api("/api/auth/login",{
-      method:"POST",
-      body:JSON.stringify({email,password})
-    });
-    currentUser=data.user;
-    updateAccount();
-    showMessage("Đăng nhập thành công!");
-  }catch(e){
-    showMessage(e.message);
-  }
+function info(title,message){
+ $("modalTitle").textContent=title;
+ $("modalBody").textContent=message;
+ selected=null;
+ $("modal").classList.add("show");
 }
 
-async function logout(){
-  try{
-    await api("/api/auth/logout",{method:"POST"});
-    currentUser=null;
-    updateAccount();
-    showMessage("Đã đăng xuất.");
-  }catch(e){
-    showMessage(e.message);
-  }
-}
+document.querySelectorAll("[data-cat]").forEach(btn=>{
+ btn.onclick=()=>{
+  category=btn.dataset.cat;
+  document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+ };
+});
 
-function updateAccount(){
-  const loggedIn=!!currentUser;
-  document.getElementById("loggedOut").classList.toggle("hidden",loggedIn);
-  document.getElementById("loggedIn").classList.toggle("hidden",!loggedIn);
+$("search").addEventListener("input",render);
+$("sort").addEventListener("change",render);
+$("price").addEventListener("change",render);
 
-  if(loggedIn){
-    document.getElementById("userName").textContent=currentUser.name;
-    document.getElementById("userEmail").textContent=currentUser.email;
-    document.getElementById("balance").textContent=money(currentUser.balance);
-  }
-}
-
-async function refreshUser(){
-  try{
-    const data=await api("/api/me");
-    currentUser=data.user;
-    updateAccount();
-  }catch(e){
-    currentUser=null;
-    updateAccount();
-  }
-}
-
-async function deposit(){
-  const amount=Number(document.getElementById("amount").value);
-  const result=document.getElementById("depositResult");
-  result.innerHTML="";
-
-  try{
-    const data=await api("/api/deposits",{
-      method:"POST",
-      body:JSON.stringify({amount})
-    });
-
-    const d=data.deposit;
-    const bank=data.bank;
-
-    result.innerHTML=`
-      <div class="panel">
-        <h3>Thông tin chuyển khoản</h3>
-        <p>Ngân hàng: ${escapeHTML(bank.id)}</p>
-        <p>Số tài khoản: ${escapeHTML(bank.account)}</p>
-        <p>Chủ tài khoản: ${escapeHTML(bank.accountName)}</p>
-        <p>Số tiền: <b>${money(d.amount)}</b></p>
-        <p>Nội dung chuyển khoản: <b>${escapeHTML(d.transferCode)}</b></p>
-        <img id="qr" src="/1791170303867.jpg" alt="QR ngân hàng">
-        <p class="muted">Giao dịch đang chờ shop xác nhận.</p>
-      </div>
-    `;
-  }catch(e){
-    result.textContent=e.message;
-  }
-}
-
-async function buy(productId){
-  if(!currentUser){
-    showSection("account");
-    showMessage("Bạn cần đăng nhập trước.");
-    return;
-  }
-
-  if(!confirm("Bạn muốn đặt dịch vụ này?")) return;
-
-  try{
-    const data=await api("/api/orders",{
-      method:"POST",
-      body:JSON.stringify({productId})
-    });
-
-    showMessage(data.message);
-    await refreshUser();
-  }catch(e){
-    showMessage(e.message);
-  }
-}
-
-async function loadHistory(){
-  const box=document.getElementById("history");
-
-  try{
-    const data=await api("/api/history");
-
-    box.innerHTML=`
-      <div class="panel">
-        <h3>Lịch sử nạp tiền</h3>
-        ${data.deposits.map(d=>`
-          <p>${money(d.amount)} - ${escapeHTML(d.status)} - ${escapeHTML(d.transfer_code)}</p>
-        `).join("")||"<p>Chưa có giao dịch.</p>"}
-      </div>
-
-      <div class="panel">
-        <h3>Lịch sử đơn hàng</h3>
-        ${data.orders.map(o=>`
-          <p>${escapeHTML(o.product_name)} - ${money(o.amount)} - ${escapeHTML(o.status)}</p>
-        `).join("")||"<p>Chưa có đơn hàng.</p>"}
-      </div>
-    `;
-  }catch(e){
-    box.textContent=e.message;
-  }
-}
-
-refreshUser();
+render();
 </script>
+
 </body>
   </html>
-        
+    
