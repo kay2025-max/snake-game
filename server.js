@@ -151,3 +151,200 @@ function requireAuth(req, res, next) {
 function requireAdmin(req, res, next) {
   if (!req.session.userId) {
     return res.status(401).json({
+    });
+  }
+
+  const user = db.prepare(
+    "SELECT role FROM users WHERE id=?"
+  ).get(req.session.userId);
+
+  if (!user || user.role !== "admin") {
+    return res.status(403).json({
+      error: "Không có quyền quản trị."
+    });
+  }
+
+  next();
+}
+
+function publicUser(id) {
+  return db.prepare(
+    "SELECT id,name,email,balance,role,created_at FROM users WHERE id=?"
+  ).get(id);
+}
+
+// Cấu hình cửa hàng
+app.get("/api/config", (req, res) => {
+  res.json({
+    storeName: process.env.STORE_NAME || "Anbui STORE",
+    bankReady: Boolean(
+      process.env.BANK_ID &&
+      process.env.BANK_ACCOUNT &&
+      process.env.BANK_ACCOUNT_NAME
+    ),
+    bank: {
+      id: process.env.BANK_ID || "",
+      account: process.env.BANK_ACCOUNT || "",
+      accountName: process.env.BANK_ACCOUNT_NAME || ""
+    }
+  });
+});
+
+// Đăng ký
+app.post("/api/auth/register", async (req, res) => {
+  const name = clean(req.body.name, 60);
+  const email = clean(req.body.email, 120).toLowerCase();
+  const password = String(req.body.password || "");
+
+  if (
+    name.length < 2 ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+    password.length < 8
+  ) {
+    return res.status(400).json({
+      error: "Tên tối thiểu 2 ký tự, email hợp lệ và mật khẩu ít nhất 8 ký tự."
+    });
+  }
+
+  try {
+    const hash = await bcrypt.hash(password, 12);
+
+    const result = db.prepare(
+      "INSERT INTO users(name,email,password_hash) VALUES(?,?,?)"
+    ).run(name, email, hash);
+
+    req.session.userId = Number(result.lastInsertRowid);
+
+    res.json({
+      user: publicUser(req.session.userId)
+    });
+  } catch (e) {
+    if (String(e).includes("UNIQUE")) {
+      return res.status(409).json({
+        error: "Email đã được sử dụng."
+      });
+    }
+
+    res.status(500).json({
+      error: "Không thể tạo tài khoản."
+    });
+  }
+});
+
+// Đăng nhập
+app.post("/api/auth/login", async (req, res) => {
+  const email = clean(req.body.email, 120).toLowerCase();
+  const password = String(req.body.password || "");
+
+  const user = db.prepare(
+    "SELECT * FROM users WHERE email=?"
+  ).get(email);
+
+  if (!user || !(await bcrypt.compare(password, user.password_hash))) {
+    return res.status(401).json({
+      error: "Email hoặc mật khẩu không đúng."
+    });
+  }
+
+  req.session.regenerate(err => {
+    if (err) {
+      return res.status(500).json({
+        error: "Không thể tạo phiên đăng nhập."
+      });
+    }
+
+    req.session.userId = user.id;
+
+    res.json({
+      user: publicUser(user.id)
+    });
+  });
+});
+
+// Đăng xuất
+app.post("/api/auth/logout", (req, res) => {
+  req.session.destroy(() => {
+    res.json({ ok: true });
+  });
+});
+
+// Thông tin tài khoản
+app.get("/api/me", (req, res) => {
+  if (!req.session.userId) {
+    return res.json({ user: null });
+  }
+
+  res.json({
+    user: publicUser(req.session.userId)
+  });
+});
+
+// Danh sách sản phẩm
+app.get("/api/products", (req, res) => {
+  res.json({
+    products: db.prepare(
+      "SELECT id,name,description,price FROM products WHERE active=1 ORDER BY id"
+    ).all()
+  });
+});
+
+// Tạo yêu cầu nạp tiền
+app.post("/api/deposits", requireAuth, (req, res) => {
+  const amount = Number(req.body.amount);
+
+  if (!money(amount) || amount < 10000 || amount % 1000 !== 0) {
+    return res.status(400).json({
+      error: "Số tiền nạp tối thiểu 10.000đ và phải là bội số 1.000đ."
+    });
+  }
+
+  const transferCode =
+    "ABS" + crypto.randomBytes(4).toString("hex").toUpperCase();
+
+  const bank = {
+    id: process.env.BANK_ID || "",
+    account: process.env.BANK_ACCOUNT || "",
+    accountName: process.env.BANK_ACCOUNT_NAME || ""
+  };
+
+  if (!bank.id || !bank.account || !bank.accountName) {
+    return res.status(503).json({
+      error: "Shop chưa cấu hình thông tin ngân hàng."
+    });
+  }
+
+  const result = db.prepare(
+    "INSERT INTO deposits(user_id,amount,transfer_code) VALUES(?,?,?)"
+  ).run(req.session.userId, amount, transferCode);
+
+  const qr =
+    `https://img.vietqr.io/image/${encodeURIComponent(bank.id)}-${encodeURIComponent(bank.account)}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(transferCode)}&accountName=${encodeURIComponent(bank.accountName)}`;
+
+  res.json({
+    deposit: {
+      id: Number(result.lastInsertRowid),
+      amount,
+      transferCode,
+      status: "pending"
+    },
+    bank,
+    qr
+  });
+});
+
+// Lịch sử giao dịch
+app.get("/api/history", requireAuth, (req, res) => {
+  const deposits = db.prepare(
+    "SELECT id,amount,transfer_code,status,created_at FROM deposits WHERE user_id=? ORDER BY id DESC LIMIT 50"
+  ).all(req.session.userId);
+
+  const orders = db.prepare(`
+    SELECT o.id,o.amount,o.status,o.created_at,p.name product_name
+    FROM orders o
+    JOIN products p ON p.id=o.product_id
+    WHERE o.user_id=?
+    ORDER BY o.id DESC LIMIT 50
+  `).all(req.session.userId);
+
+  res.json({ deposits, orders });
+});
